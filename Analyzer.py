@@ -88,7 +88,7 @@ class DataAnalyzer:
                 'Skewness': round(skewness, 4),
                 'Outliers_Pct': round(outliers_pct, 2),
                 "Analyzer_Recommendation" : {
-                    "recommendation_strategy" : recomended_strategy
+                    "imputation_strategy" : recomended_strategy
                 }
             }
 
@@ -122,7 +122,8 @@ class ModelRecommender:
         self.recommendations = {
             'Primary_Models': [],
             'Secondary_Models': [],
-            'Reasoning': ""
+            'Reasoning': "",
+            'Distortion_level':""
         }
 
     def _assess_data_distortion(self):
@@ -266,7 +267,7 @@ class ModelRecommender:
                     "are recommended as the data allows for clear linear decision boundaries."
                  )
                  
-
+        self.recommendations["Distortion_level"] = distortion_level
         return self.recommendations
 
     def generate_recommendation_report(self, output_file='model_recommendation_report.txt'):

@@ -3,11 +3,10 @@ import pandas as pd
 from Models import Regressor, classifiers
 
 
-analyzer = DataAnalyzer()
 
 
 class RunModels:
-    def __init__(self, dataframe, target, task, num_features, data_insights, choice,num_classes):
+    def __init__(self, dataframe, target, task, num_features,data_insights, choice,num_classes):
         self.X = dataframe.drop(columns=[target])
         self.y = dataframe[target]
         self.task_type = task.lower()
@@ -25,9 +24,9 @@ class RunModels:
     def run_models(self):
         # Yahan hum jo bhi models call honge, unko is list mein save karenge
         models_to_train = []
-        
+        distortion_level = self.model_rec._assess_data_distortion()
         if self.task_type == "regression":
-            distortion_level = self.model_rec._assess_data_distortion()
+            
             
             if distortion_level == "High":
                 if self.user_choice == "P":
@@ -63,7 +62,6 @@ class RunModels:
                     models_to_train.append(Regressor.get_xgb_regressor(self.task_type))
         
         elif self.task_type == "classification":
-            distortion_level = self.model_rec._assess_data_distortion()
             
             if distortion_level == "High":
                 if self.user_choice == "P":
@@ -98,3 +96,4 @@ class RunModels:
                     models_to_train.append(classifiers.get_catboost_classifier_model())
         # Return zaroori ba taaki models ko run_models ke bahar actually GridSearchCV pe bhej sako
         return models_to_train
+    

@@ -8,11 +8,14 @@ class ExperimentLogs:
 
         return None
     
-    def log_dataset_insights(self, analyzer_insights,preprocessor_insights):
+    def log_dataset_insights(self, analyzer_insights,preprocessor_insights,model_recommendations):
         self.logs["dataset_insights"] = analyzer_insights
         self.logs["preprocessor_insights"] = preprocessor_insights
+        self.logs["model_recommendations"] = model_recommendations
 
         return self.logs
+        
+        
 
     def save_logs(self):
 

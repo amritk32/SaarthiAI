@@ -5,7 +5,7 @@ from sklearn.ensemble import RandomForestClassifier, RandomForestRegressor
 from xgboost import XGBClassifier, XGBRegressor
 from lightgbm import LGBMClassifier, LGBMRegressor
 from sklearn.preprocessing import PolynomialFeatures, StandardScaler
-from Basemodel import BaseModel
+from Basemodel import Train
 from catboost import CatBoostClassifier, CatBoostRegressor
 
 # =========================
@@ -19,12 +19,12 @@ class classifiers:
         ])
 
         param_grid = {
-            'model__C' : [0.01, 0.1, 1],
-            'model__penalty' : ['l1', 'l2'],
-            'model__solver' : ['saga']
+            'model__C' : [0.01, 0.1],
+            # 'model__penalty' : ['l1', 'l2'],
+            # 'model__solver' : ['saga']
         }
 
-        return BaseModel("Logistic Regression", pipeline,param_grid,'classification')
+        return Train("Logistic Regression", pipeline,param_grid,'classification')
     
     def get_sgd_classifier_model():
         pipeline = Pipeline([
@@ -39,7 +39,7 @@ class classifiers:
             'model__penalty': ['l1', 'l2', 'elasticnet']
         }
 
-        return BaseModel("Stochastic Gradient Descent Classifier", pipeline, param_grid, 'classification')
+        return Train("Stochastic Gradient Descent Classifier", pipeline, param_grid, 'classification')
     
     def get_catboost_classifier_model():
         pipeline = Pipeline([
@@ -53,7 +53,7 @@ class classifiers:
             'iterations': [500, 1000]
         }
 
-        return BaseModel("CatBoost Classifier", pipeline, param_grid, 'classification')
+        return Train("CatBoost Classifier", pipeline, param_grid, 'classification')
     
     def get_rf_model():
         model = RandomForestClassifier(random_state=42)
@@ -65,7 +65,7 @@ class classifiers:
             'min_samples_leaf': [1, 2]
         }
 
-        return BaseModel("Random Forest", model, param_grid, 'classification')
+        return Train("Random Forest", model, param_grid, 'classification')
 
     def get_xgb_model(num_classes):
         if num_classes == 2:
@@ -89,7 +89,7 @@ class classifiers:
             'subsample': [0.8, 1.0]
         }
 
-        return BaseModel("XGBoost", model, param_grid, 'classification',num_classes)
+        return Train("XGBoost", model, param_grid, 'classification',num_classes)
 
 
     def get_lgbm_model(num_classes):
@@ -114,7 +114,7 @@ class classifiers:
             'max_depth': [-1, 10, 20]
         }
 
-        return BaseModel("LightGBM", model, param_grid, 'classification',num_classes)
+        return Train("LightGBM", model, param_grid, 'classification',num_classes)
     
     def get_ridge_classifier(num_classes):
         """Ridge Classifier (L2 Penalty)"""
@@ -124,10 +124,10 @@ class classifiers:
         ])
 
         param_grid = {
-            'model__alpha': [0.01, 0.1, 1.0, 10.0, 100.0]
+            'model__alpha': [0.01, 0.1, 1.0, 10.0]
         }
 
-        return BaseModel("Ridge Classifier", pipeline, param_grid, 'classification', num_classes)
+        return Train("Ridge Classifier", pipeline, param_grid, 'classification', num_classes)
 
     def get_lasso_classifier(num_classes):
         """
@@ -145,7 +145,7 @@ class classifiers:
             'model__C': [0.01, 0.1, 1, 10] 
         }
 
-        return BaseModel("Lasso Classifier", pipeline, param_grid, 'classification', num_classes)
+        return Train("Lasso Classifier", pipeline, param_grid, 'classification', num_classes)
 
     def get_elastic_net_classifier(num_classes):
         """
@@ -162,7 +162,7 @@ class classifiers:
             'model__l1_ratio': [0.2, 0.5, 0.8] # Ee control karega ki kitna Lasso ba aur kitna Ridge
         }
 
-        return BaseModel("Elastic Net Classifier", pipeline, param_grid, 'classification', num_classes)
+        return Train("Elastic Net Classifier", pipeline, param_grid, 'classification', num_classes)
 
 
 
@@ -185,7 +185,7 @@ class Regressor:
         
         }
 
-        return BaseModel("Linear Regression",pipeline,param_grid,task)
+        return Train("Linear Regression",pipeline,param_grid,task)
 
     def get_ridge(task):
     
@@ -200,7 +200,7 @@ class Regressor:
          "model__alpha" : [0.0001, 0.001, 0.01, 0.1, 1, 10]
         }
 
-        return BaseModel("Ridge Regression",pipeline,param_grid,task)
+        return Train("Ridge Regression",pipeline,param_grid,task)
 
     def get_lasso(task):
     
@@ -215,7 +215,7 @@ class Regressor:
             "model__alpha" : [0.0001, 0.001, 0.01, 0.1, 1, 10]
         }
 
-        return BaseModel("Lasso Regression",pipeline,param_grid,task)
+        return Train("Lasso Regression",pipeline,param_grid,task)
 
     def get_elastic_net(task):
     
@@ -231,7 +231,7 @@ class Regressor:
             "model__l1_ratio" : [0.2, 0.5, 0.8]
         }
 
-        return BaseModel("Elastic Net",pipeline,param_grid,task)
+        return Train("Elastic Net",pipeline,param_grid,task)
     
     def get_sgd_regressor_model(task):
         pipeline = Pipeline([
@@ -245,7 +245,7 @@ class Regressor:
             'model__penalty': ['l1', 'l2', 'elasticnet']
         }
 
-        return BaseModel("Stochastic Gradient Descent Regressor", pipeline, param_grid, 'regression')
+        return Train("Stochastic Gradient Descent Regressor", pipeline, param_grid, 'regression')
     
     def get_catboost_regressor_model(task):
         pipeline = Pipeline([
@@ -259,7 +259,7 @@ class Regressor:
             'model__iterations': [500, 1000]
         }
 
-        return BaseModel("CatBoost Regressor", pipeline, param_grid, 'regression')
+        return Train("CatBoost Regressor", pipeline, param_grid, 'regression')
 
     def get_xgb_regressor(task):
     
@@ -271,7 +271,7 @@ class Regressor:
             'learning_rate' : [0.01, 0.1]
         }
 
-        return BaseModel("XGBoost Regressor",model,param_grid,task)
+        return Train("XGBoost Regressor",model,param_grid,task)
 
     def get_light_gbm_regressor(task):
 
@@ -283,7 +283,7 @@ class Regressor:
             'num_leaves' : [31, 50]
         }
 
-        return BaseModel("LightGBM Regressor",model,param_grid,task)
+        return Train("LightGBM Regressor",model,param_grid,task)
 
     def get_random_forest_regressor(task):
         model = RandomForestRegressor(random_state= 42)
@@ -296,7 +296,7 @@ class Regressor:
             'max_features' : ['sqrt','log2']
         }
 
-        return BaseModel("Random Forest Regressor",model,param_grid,task)
+        return Train("Random Forest Regressor",model,param_grid,task)
 
 
 # ==========================

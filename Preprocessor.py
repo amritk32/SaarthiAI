@@ -6,9 +6,10 @@ from sklearn.model_selection import train_test_split
 
 
 class Preprocessor:
-    def __init__(self,X_train,y_train,insights,target_name):
+    def __init__(self,X_train,y_train,insights,target_name,impute):
         self.df = X_train.copy()
         self.y_train = y_train
+        self.imputation_choice = impute
         self.target_name = target_name
         self.insights = insights
         self.fill_values = {}
@@ -44,18 +45,19 @@ class Preprocessor:
                     suggestion = "Median" if abs(skewness) > 1.0 else "Mean"
                     print(f"💡 Analyzer Suggestion: {suggestion} (Based on Skewness)")
                     
-                    choice = input(f"Enter strategy for {col} (Mean/Median) [Default: {suggestion}]: ").strip().lower()
-                    if choice == "": 
-                        choice = suggestion.lower()
+                    config = self.imputation_choice[col]
+                    strategy = config["strategy"]
+                    if strategy == "": 
+                        strategy = suggestion.lower()
                         
-                    if choice == 'median':
+                    if strategy == 'median':
                         current_decision = "median"
                         self.median_imputed.append(col)
                         median_value = self.df[col].median()
                         self.fill_values[col] = median_value
                         self.df[col] = self.df[col].fillna(median_value)
                         print(f"✅ Imputed '{col}' with Median.")
-                    elif choice == 'mean':
+                    elif strategy == 'mean':
                         current_decision = "mean"
                         self.mean_imputed.append(col)
                         mean_value = self.df[col].mean()
@@ -69,40 +71,40 @@ class Preprocessor:
                 elif 5.0 <= missing_pct <= 80.0:
                     print("⚠️ Missing data is between 5% and 80%.")
                     print("Options: 1. Mean | 2. Median | 3. Constant | 4. Groupby Mean | 5. Groupby Median")
-                    choice = input(f"Enter your choice for '{col}' (mean/median/constant/groupby mean/groupby median): ").strip().lower()
+                    config = self.imputation_choice[col]
+                    strategy = config["strategy"]
                     
-                    if choice == 'mean':
+                    if strategy == 'mean':
                         current_decision = "mean"
                         self.mean_imputed.append(col)
                         mean_value = self.df[col].mean()
                         self.fill_values[col] = mean_value
                         self.df[col] = self.df[col].fillna(mean_value)
-                    elif choice == 'median':
+                    elif strategy == 'median':
                         current_decision = "median"
                         self.median_imputed.append(col)
                         median_value = self.df[col].median()
                         self.fill_values[col] = median_value
                         self.df[col] = self.df[col].fillna(median_value)
-                    elif choice == 'constant':
-                        val = input("Enter the constant value: ")
+                    elif strategy == 'constant':
+                        val = config["value"]
                         current_decision = f"Constant Value {val}"
                         self.constant_imputed.append(col)
                         self.fill_values[col] = float(val)
                         self.df[col] = self.df[col].fillna(float(val))
-                    elif choice in ['groupby mean', 'groupby median']:
+                    elif strategy in ['groupby_mean', 'groupby_median']:
                         # Groupby ke liye user se column puchna padega
-                        group_col = input("Enter the categorical column name to group by: ").strip()
+                        group_col = config["group_col"]
                         if group_col in self.df.columns :
-                            # Agar groupby column target me ba ya df me ba
-                            ref_df = self.df 
-                            if choice == 'groupby mean':
+                            # Agar groupby column target me ba ya df me 
+                            if strategy == 'groupby_mean':
                                 mapping = self.df.groupby(group_col)[col].mean().to_dict()
                                 self.fill_values[col] = {
                                 "strategy": "groupby_mean",
                                 "group_col": group_col,
                                 "mapping": mapping
                                 }
-                                current_decision = f"group_by_mean: {group_col}"
+                                current_decision = f"groupby_mean: {group_col}"
                                 self.groupby_mean_imputed.append(col)
                                 self.df[col] = self.df[col].fillna(
                                 self.df[group_col].map(mapping)
@@ -114,12 +116,12 @@ class Preprocessor:
                                 "group_col": group_col,
                                 "mapping": mapping
                                 }
-                                current_decision = f"group_by_median: {group_col}"
+                                current_decision = f"groupby_median: {group_col}"
                                 self.groupby_median_imputed.append(col)
                                 self.df[col] = self.df[col].fillna(
                                 self.df[group_col].map(mapping)
                                 )
-                            print(f"✅ Filled '{col}' using {choice} grouped by '{group_col}'.")
+                            print(f"✅ Filled '{col}' using {strategy} grouped by '{group_col}'.")
                         else:
                             print(f"❌ Column '{group_col}' not found. Skipping.")
                     else:
@@ -128,8 +130,9 @@ class Preprocessor:
                 # Condition 3: Greater than 80% Missing
                 elif missing_pct > 80.0:
                     print("🚨 High Missing Data! Analyzer Suggestion: DROP")
-                    choice = input(f"Are you sure you want to drop the column '{col}'? (Y/N): ").strip().lower()
-                    if choice == 'y':
+                    config = self.imputation_choice[col]
+                    strategy = config["strategy"]
+                    if strategy == 'drop':
                         column = col
                         current_decision = f"dropped:{column}"
                         self.dropped.append(col)
@@ -156,27 +159,34 @@ class Preprocessor:
         return self.preprocessor_insights
     
     def transform(self, X_test):
+
         X_test = X_test.copy()
 
         for col, value in self.fill_values.items():
-        
-            # 1. Dropped columns
+
+            # =====================================
+            # DROPPED COLUMNS
+            # =====================================
+
             if isinstance(value, str):
-            
+
                 if "Dropped Columns" in value:
+
                     X_test = X_test.drop(
                         columns=[col],
-                        errors='ignore'
+                        errors="ignore"
                     )
 
                 continue
-            
-            
-            # 2. Groupby strategies
+
+            # =====================================
+            # GROUPBY STRATEGIES
+            # =====================================
+
             if isinstance(value, dict):
-            
+
                 if value["strategy"] == "groupby_mean":
-                
+
                     X_test[col] = X_test[col].fillna(
                         X_test[value["group_col"]].map(
                             value["mapping"]
@@ -184,7 +194,7 @@ class Preprocessor:
                     )
 
                 elif value["strategy"] == "groupby_median":
-                
+
                     X_test[col] = X_test[col].fillna(
                         X_test[value["group_col"]].map(
                             value["mapping"]
@@ -192,12 +202,15 @@ class Preprocessor:
                     )
 
                 continue
-            
-            
-            # 3. Normal mean/median/constant fill
-            X_test[col] = X_test[col].fillna(value)
+
+            # =====================================
+            # NORMAL NUMERIC FILL
+            # =====================================
+
+            if isinstance(value, (int, float,np.integer ,np.floating)):
+
+                X_test[col] = X_test[col].fillna(value)
 
         return X_test
-    
 
-    
+

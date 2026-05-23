@@ -8,7 +8,8 @@ import json
 LLM = ChatGoogleGenerativeAI(
     model = "gemini-2.5-flash",
     api_key = "AIzaSyDrgfk2RE92aFrN7XLkNmhCLf0rTkRFzQA",
-    temperature = 0.1
+    temperature = 0.1,
+    max_output_tokens = 1000
 )
 
 logs = ExperimentLogs()
@@ -20,38 +21,62 @@ analyzers_ = experiment_logs["dataset_insights"]
 preprocessors_ = experiment_logs["preprocessor_insights"]
 
 class MetaData(BaseModel):
-    risky_columns : list[str]
-    preprocessing_mismatches : dict
-    improvement_suggestions : list[str]
-    reasoning : str
+    risky_columns : list[str] = []
+    preprocessing_mismatches : dict = {}
+    improvement_suggestions : list[str] = []
+    reasoning : str = ""
 
 
 structured_LLM = LLM.with_structured_output(MetaData)
 
 prompt = PromptTemplate(
-    input_variables = ["analyzer","preprocessor"],
-    template = """
-    You are an expert AI and Machine Learning Engineer.
+input_variables=["analyzer", "preprocessor"],
+template="""
+You are an expert AI and Machine Learning Engineer.
 
-    Analyze the following metadata Logs carefully.
+Analyze the following metadata logs carefully.
 
-    Analyzer Insights: {analyzer}
+Analyzer Insights:
+{analyzer}
 
-    Preprocessor Insights : {preprocessor}
+Preprocessor Insights:
+{preprocessor}
 
-    Your Task:
-    1) Compare analyzer recommendations with actual preprocessing Choices.
+Your Tasks:
 
-    2) Explain possible reasons why recommended analyzer insights were better or worse in comparison with
-    preprocessing Decision.
+1. Compare analyzer recommendations with actual preprocessing choices.
+2. Detect risky preprocessing decisions.
+3. Explain preprocessing mismatches.
+4. Suggest better preprocessing alternatives.
+5. Provide detailed reasoning.
 
-    3) Detect risky preprocessing decisions.
+IMPORTANT:
+Return output ONLY in the following JSON structure:
 
-    4) Suggest Improvements (Example - If model performed bad with mean_imputation suggest why mean failed
-    and what alternative can be used for that column).
+{{
+"risky_columns": ["column1", "column2"],
 
-    Return Detailed Reasoning
-"""
+"preprocessing_mismatches": {{
+    "column_name": "reason"
+}},
+
+"improvement_suggestions": [
+    "suggestion1",
+    "suggestion2"
+],
+
+"reasoning": "Detailed explanation here"
+
+}}
+
+Rules:
+
+- Never return empty JSON.
+- Never skip fields.
+- If no risky columns exist return [].
+- If no mismatches exist return {{}}.
+- Output must strictly match schema.
+  """
 )
 
 formatted_prompt = prompt.format(
@@ -61,4 +86,3 @@ formatted_prompt = prompt.format(
 
 response = structured_LLM.invoke(formatted_prompt)
 
-print(response)

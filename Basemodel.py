@@ -1,6 +1,6 @@
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score, f1_score, accuracy_score, confusion_matrix, classification_report
 import matplotlib.pyplot as plt
-from sklearn.model_selection import GridSearchCV
+from sklearn.model_selection import GridSearchCV, RandomizedSearchCV
 
 class Train:
     def __init__(self, name, model, param_grid,task,num_classes=None):
@@ -20,7 +20,7 @@ class Train:
             self.model,
             self.param_grid,
             # n_iter = 10,
-            cv=4,
+            cv=2,
             scoring=scoring,
             n_jobs=-1,
             verbose=2
@@ -64,6 +64,14 @@ class Train:
             print("\nR2 Score: \n",self.r2)
 
             return self.mse, self.r2
+        
+    def fit(self,X_train,y_train):
+        self.train(X_train,y_train)
+
+        return self
+    
+    def predict(self,X_test):
+        return self.best_model.predict(X_test)
 
     def plot(self, y_test):
         plt.figure(figsize=(10, 4))
