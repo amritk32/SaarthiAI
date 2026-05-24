@@ -1,6 +1,6 @@
 import streamlit as st
 import pandas as pd
-
+import numpy as np
 from main import run_pipeline
 from Analyzer import DataAnalyzer
 from ModelRunner import RunModels
@@ -85,6 +85,87 @@ if uploaded_file is not None:
     )
     
     st.markdown("---")
+
+    # =====================================================
+
+# PREPROCESSING CONFIGURATION
+
+# =====================================================
+
+    st.markdown("## 🛠️ Preprocessor Engine")
+    
+    analyzer = DataAnalyzer(df,target_column=target,task_type=task)
+    
+    missing_info = analyzer.analyze_numeric_columns()
+    
+    imputation_config = {}
+    
+    numeric_cols = analyzer.num_cols
+    
+    for col in numeric_cols:
+
+        if col not in missing_info:
+            continue
+    
+        missing_pct = missing_info[col]["Missing_Values_Pct"]
+
+        if missing_pct > 0:
+        
+            st.markdown(f"### 📌 Column: {col}")
+            st.write(f"Missing Values: {round(missing_pct,2)}%")
+
+            if missing_pct > 80:
+                strategy = st.selectbox(
+                    f"Select Strategy for {col}",[
+                    'drop'
+                ])
+            
+
+            strategy = st.selectbox(
+                f"Select Strategy for {col}",
+                [
+                    "mean",
+                    "median",
+                    "constant",
+                    "groupby_mean",
+                    "groupby_median",
+                    "drop"
+                ],
+                key=f"{col}_strategy"
+            )
+
+            config = {
+                "strategy": strategy
+            }
+
+            # ===========================
+            # CONSTANT VALUE
+            # ===========================
+
+            if strategy == "constant":
+            
+                constant_value = st.number_input(
+                    f"Enter Constant Value for {col}",
+                    key=f"{col}_constant"
+                )
+
+                config["value"] = constant_value
+
+            # ===========================
+            # GROUPBY COLUMN
+            # ===========================
+
+            elif strategy in ["groupby_mean", "groupby_median"]:
+            
+                group_col = st.selectbox(
+                    f"Select Group Column for {col}",
+                    [c for c in df.columns if c != col and c != target],
+                    key=f"{col}_groupby"
+                )
+
+                config["group_col"] = group_col
+
+            imputation_config[col] = config
     
     # =====================================================
     # RUN PIPELINE BUTTON
@@ -99,11 +180,20 @@ if uploaded_file is not None:
             # IMPORTANT
             # Reset file pointer before reading again
             uploaded_file.seek(0)
+
+            for col,cfg in imputation_config.items():
+                if cfg["strategy"] == "":
+                    st.error(
+                        f"Please select preprocessing strategy for column: {col}"
+                    )
+
+                    st.stop()
     
             results = run_pipeline(
                 uploaded_file=uploaded_file,
                 target=target,
-                task=task
+                task=task,
+                imputation_choice = imputation_config
             )
     
             # STORE RESULTS IN SESSION STATE
@@ -157,14 +247,7 @@ if uploaded_file is not None:
     
         st.markdown("---")
     
-        # =================================================
-        # MODEL GROUP SELECTION
-        # =================================================
-    
-        model_choice = st.selectbox(
-            "Choose Model Group",
-            ["Primary", "Secondary"]
-        )
+
     
         # =================================================
         # TRAIN MODELS BUTTON
@@ -254,7 +337,7 @@ if uploaded_file is not None:
                         score = f1_score(
                             y_test,
                             preds,
-                            average = "weighted"
+                            average = "binary" if runner.num_classes == 2 else "weighted"
                         )
 
                         metric_name = "F1_Score"
@@ -276,14 +359,15 @@ if uploaded_file is not None:
             
                 leaderboard_df = leaderboard_df.sort_values(
                     by="R2_Score",
-                    ascending=True
+                    ascending=False
                 )
 
             else:
             
                 leaderboard_df = leaderboard_df.sort_values(
                     by="F1_Score",
-                    ascending=False
+                    ascending=False,
+                    
                 )
 
             st.success("✅ Training Completed!")

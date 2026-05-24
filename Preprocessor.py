@@ -2,29 +2,38 @@ from Analyzer import DataAnalyzer , ModelRecommender
 import pandas as pd
 import numpy as np
 from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import LabelEncoder, OneHotEncoder, OrdinalEncoder
 
 
 
 class Preprocessor:
-    def __init__(self,X_train,y_train,insights,target_name,impute):
+    def __init__(self,X_train,y_train,insights,target_name,impute,cat_impute,cat_insights):
         self.df = X_train.copy()
         self.y_train = y_train
         self.imputation_choice = impute
+        self.cat_impute_choice = cat_impute
         self.target_name = target_name
         self.insights = insights
+        self.categorical_insights = cat_insights
         self.fill_values = {}
         self.preprocessor_insights = {}
         self.median_imputed = []
+        self.cat_dropped = []
         self.mean_imputed = []
+        self.cat_imputed = []
         self.constant_imputed = []
         self.groupby_mean_imputed = []
+        self.encoders = {}
+        self.cat_fill_values = {}
         self.groupby_median_imputed = []
         self.dropped = []
         self.not_dropped = []
 
-        return None
+        
 
     def fit_transform(self,analyzer_insights):
+        
+
         self.num_cols = self.df.select_dtypes(include = np.number).columns.tolist()
         # Categorical Preprocessing Still Pending
         self.cat_cols = self.df.select_dtypes(include = ['object','category']).columns.tolist()
@@ -151,6 +160,87 @@ class Preprocessor:
                     "fill_value" : self.fill_values.get(col,None) 
                 }
 
+        
+        for col in self.cat_cols:
+            if col not in self.df.columns:
+                continue
+            if col in self.categorical_insights:
+                missing_pct_c = self.categorical_insights[col]['Missing_Pct']
+
+                cat_strategy = None
+                if missing_pct_c > 0.0:
+                    config = self.cat_impute_choice[col]
+                    strategy = config["strategy"]
+
+                    cat_strategy = strategy
+                    if strategy == "most_frequent": 
+                        self.cat_imputed.append(col)
+                        most_frequent = self.df[col].mode()[0]
+                        self.df[col] = self.df[col].fillna(most_frequent)
+
+                        self.cat_fill_values[col] = {
+                            "strategy" : "most_frequent",
+                            "value" : most_frequent
+                        }
+                    else:
+                        self.cat_dropped.append(col)
+                        self.df = self.df.drop(columns = [col])
+                        continue
+
+                
+                encode = self.categorical_insights[col]["Encoding_Suggestion"]
+
+                if encode == "ordinal_encoding":
+                    oe = OrdinalEncoder(handle_unknown = "use_encoded_value",unknown_value = -1)
+                    self.df[[col]] = oe.fit_transform(self.df[[col]])
+
+                    self.encoders[col] = {
+                        "type" : "ordinal_encoder",
+                        "encoder" : oe
+                    }
+
+
+                elif encode == "one_hot_encoding":
+                    ohe = OneHotEncoder(drop = "first" , handle_unknown = "ignore",sparse_output = False)
+                    encoded =  ohe.fit_transform(self.df[[col]])
+                    encoded_df = pd.DataFrame(encoded, 
+                                columns = ohe.get_feature_names_out([col]),
+                                index = self.df.index)
+                    
+
+                    self.df = pd.concat([self.df, encoded_df],axis = 1)
+                    self.df = self.df.drop(columns = [col])
+
+                    self.encoders[col] = {
+                        "type" : "one_hot_encoder",
+                        "encoder" : ohe,
+                        "columns" : ohe.get_feature_names_out([col]).tolist()
+                    }
+
+                elif encode == "frequency_encoding" :
+                    freq_map = self.df[col].value_counts(normalize = True)
+                    self.df[col] = self.df[col].map(freq_map)
+                    self.encoders[col] = {
+                        "type" : "frequency_encoder",
+                        "encoder" : freq_map.to_dict()
+                    }
+                elif encode == "drop":
+                    self.cat_dropped.append(col)
+                    self.df = self.df.drop(columns = [col])
+
+                    self.encoders[col] = {
+                        "type" : "drop"
+                    }
+
+                self.preprocessor_insights[col] = {
+                    "missing_pct" : missing_pct_c,
+                    "encoding": encode,
+                    "imputation" : cat_strategy,
+
+                }
+
+
+        self.final_columns = self.df.columns.tolist()
         print("\n✨ Interactive Preprocessing Complete!")
         return self.df
     
@@ -192,6 +282,7 @@ class Preprocessor:
                             value["mapping"]
                         )
                     )
+                    
 
                 elif value["strategy"] == "groupby_median":
 
@@ -210,6 +301,34 @@ class Preprocessor:
             if isinstance(value, (int, float,np.integer ,np.floating)):
 
                 X_test[col] = X_test[col].fillna(value)
+
+        
+        # Categorical Transform
+        for col , info in self.cat_fill_values.items():
+            if col not in X_test.columns : continue
+            if info["strategy"] == "most_frequent":
+                X_test[col] = X_test[col].fillna(info["value"])
+        # Encoders
+        for col, encoder_info in self.encoders.items():
+            if col not in X_test.columns : continue
+            encoder_type = encoder_info["type"]
+            if encoder_type == "ordinal_encoder":
+                oe = encoder_info["encoder"]
+                X_test[[col]] = oe.transform(X_test[[col]])
+            elif encoder_type == "one_hot_encoder":
+                ohe = encoder_info["encoder"]
+                encoded = ohe.transform(X_test[[col]])
+                encoded_df = pd.DataFrame(encoded,columns = encoder_info["columns"],index = X_test.index)
+                X_test = pd.concat([X_test,encoded_df],axis = 1)
+                X_test = X_test.drop(columns = [col])
+            elif encoder_type == "frequency_encoder" : 
+                freq_map = encoder_info["encoder"]
+                X_test[col] = X_test[col].map(freq_map)
+                X_test[col] =  X_test[col].fillna(0)
+            elif encoder_type == "drop" :
+                X_test = X_test.drop(columns = [col], errors = "ignore") 
+
+        X_test = X_test.reindex(columns = self.final_columns, fill_value = 0)
 
         return X_test
 

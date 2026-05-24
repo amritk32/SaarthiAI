@@ -1,5 +1,5 @@
 
-def run_pipeline(uploaded_file, target, task):
+def run_pipeline(uploaded_file, target, task, imputation_choice):
     import pandas as pd
     from logs import ExperimentLogs
     from Analyzer import DataAnalyzer, ModelRecommender
@@ -20,7 +20,8 @@ def run_pipeline(uploaded_file, target, task):
         brain.X_train,
         brain.y_train,
         analyzer_insights,
-        target
+        target,
+        impute=imputation_choice
     )
 
     X_train_processed = preprocessor.fit_transform(analyzer_insights)

@@ -1,0 +1,259 @@
+{
+    "dataset_insights": {
+        "Time": {
+            "Missing_Values_Pct": 0.0,
+            "Skewness": -0.0361,
+            "Outliers_Pct": 0.0,
+            "Analyzer_Recommendation": {
+                "imputation_strategy": "no_imputation_needed"
+            }
+        },
+        "V1": {
+            "Missing_Values_Pct": 0.0,
+            "Skewness": -3.3203,
+            "Outliers_Pct": 2.48,
+            "Analyzer_Recommendation": {
+                "imputation_strategy": "no_imputation_needed"
+            }
+        },
+        "V2": {
+            "Missing_Values_Pct": 0.0,
+            "Skewness": -4.8268,
+            "Outliers_Pct": 4.75,
+            "Analyzer_Recommendation": {
+                "imputation_strategy": "no_imputation_needed"
+            }
+        },
+        "V3": {
+            "Missing_Values_Pct": 0.0,
+            "Skewness": -2.2194,
+            "Outliers_Pct": 1.18,
+            "Analyzer_Recommendation": {
+                "imputation_strategy": "no_imputation_needed"
+            }
+        },
+        "V4": {
+            "Missing_Values_Pct": 0.0,
+            "Skewness": 0.6778,
+            "Outliers_Pct": 3.91,
+            "Analyzer_Recommendation": {
+                "imputation_strategy": "no_imputation_needed"
+            }
+        },
+        "V5": {
+            "Missing_Values_Pct": 0.0,
+            "Skewness": -2.9286,
+            "Outliers_Pct": 4.32,
+            "Analyzer_Recommendation": {
+                "imputation_strategy": "no_imputation_needed"
+            }
+        },
+        "V6": {
+            "Missing_Values_Pct": 0.0,
+            "Skewness": 1.9777,
+            "Outliers_Pct": 8.08,
+            "Analyzer_Recommendation": {
+                "imputation_strategy": "no_imputation_needed"
+            }
+        },
+        "V7": {
+            "Missing_Values_Pct": 0.0,
+            "Skewness": 3.7446,
+            "Outliers_Pct": 3.13,
+            "Analyzer_Recommendation": {
+                "imputation_strategy": "no_imputation_needed"
+            }
+        },
+        "V8": {
+            "Missing_Values_Pct": 0.0,
+            "Skewness": -8.445,
+            "Outliers_Pct": 8.45,
+            "Analyzer_Recommendation": {
+                "imputation_strategy": "no_imputation_needed"
+            }
+        },
+        "V9": {
+            "Missing_Values_Pct": 0.0,
+            "Skewness": 0.5436,
+            "Outliers_Pct": 2.9,
+            "Analyzer_Recommendation": {
+                "imputation_strategy": "no_imputation_needed"
+            }
+        },
+        "V10": {
+            "Missing_Values_Pct": 0.0,
+            "Skewness": 1.2121,
+            "Outliers_Pct": 3.36,
+            "Analyzer_Recommendation": {
+                "imputation_strategy": "no_imputation_needed"
+            }
+        },
+        "V11": {
+            "Missing_Values_Pct": 0.0,
+            "Skewness": 0.3595,
+            "Outliers_Pct": 0.27,
+            "Analyzer_Recommendation": {
+                "imputation_strategy": "no_imputation_needed"
+            }
+        },
+        "V12": {
+            "Missing_Values_Pct": 0.0,
+            "Skewness": -2.2813,
+            "Outliers_Pct": 5.4,
+            "Analyzer_Recommendation": {
+                "imputation_strategy": "no_imputation_needed"
+            }
+        },
+        "V13": {
+            "Missing_Values_Pct": 0.0,
+            "Skewness": 0.0676,
+            "Outliers_Pct": 1.21,
+            "Analyzer_Recommendation": {
+                "imputation_strategy": "no_imputation_needed"
+            }
+        },
+        "V14": {
+            "Missing_Values_Pct": 0.0,
+            "Skewness": -1.9928,
+            "Outliers_Pct": 4.97,
+            "Analyzer_Recommendation": {
+                "imputation_strategy": "no_imputation_needed"
+            }
+        },
+        "V15": {
+            "Missing_Values_Pct": 0.0,
+            "Skewness": -0.3081,
+            "Outliers_Pct": 1.01,
+            "Analyzer_Recommendation": {
+                "imputation_strategy": "no_imputation_needed"
+            }
+        },
+        "V16": {
+            "Missing_Values_Pct": 0.0,
+            "Skewness": -1.1139,
+            "Outliers_Pct": 2.89,
+            "Analyzer_Recommendation": {
+                "imputation_strategy": "no_imputation_needed"
+            }
+        },
+        "V17": {
+            "Missing_Values_Pct": 0.0,
+            "Skewness": -3.9758,
+            "Outliers_Pct": 2.58,
+            "Analyzer_Recommendation": {
+                "imputation_strategy": "no_imputation_needed"
+            }
+        },
+        "V18": {
+            "Missing_Values_Pct": 0.0,
+            "Skewness": -0.2661,
+            "Outliers_Pct": 2.62,
+            "Analyzer_Recommendation": {
+                "imputation_strategy": "no_imputation_needed"
+            }
+        },
+        "V19": {
+            "Missing_Values_Pct": 0.0,
+            "Skewness": 0.1073,
+            "Outliers_Pct": 3.6,
+            "Analyzer_Recommendation": {
+                "imputation_strategy": "no_imputation_needed"
+            }
+        },
+        "V20": {
+            "Missing_Values_Pct": 0.0,
+            "Skewness": -1.9779,
+            "Outliers_Pct": 9.71,
+            "Analyzer_Recommendation": {
+                "imputation_strategy": "no_imputation_needed"
+            }
+        },
+        "V21": {
+            "Missing_Values_Pct": 0.0,
+            "Skewness": 3.6569,
+            "Outliers_Pct": 5.07,
+            "Analyzer_Recommendation": {
+                "imputation_strategy": "no_imputation_needed"
+            }
+        },
+        "V22": {
+            "Missing_Values_Pct": 0.0,
+            "Skewness": -0.23,
+            "Outliers_Pct": 0.46,
+            "Analyzer_Recommendation": {
+                "imputation_strategy": "no_imputation_needed"
+            }
+        },
+        "V23": {
+            "Missing_Values_Pct": 0.0,
+            "Skewness": -6.2855,
+            "Outliers_Pct": 6.52,
+            "Analyzer_Recommendation": {
+                "imputation_strategy": "no_imputation_needed"
+            }
+        },
+        "V24": {
+            "Missing_Values_Pct": 0.0,
+            "Skewness": -0.5527,
+            "Outliers_Pct": 1.67,
+            "Analyzer_Recommendation": {
+                "imputation_strategy": "no_imputation_needed"
+            }
+        },
+        "V25": {
+            "Missing_Values_Pct": 0.0,
+            "Skewness": -0.4172,
+            "Outliers_Pct": 1.89,
+            "Analyzer_Recommendation": {
+                "imputation_strategy": "no_imputation_needed"
+            }
+        },
+        "V26": {
+            "Missing_Values_Pct": 0.0,
+            "Skewness": 0.5793,
+            "Outliers_Pct": 1.96,
+            "Analyzer_Recommendation": {
+                "imputation_strategy": "no_imputation_needed"
+            }
+        },
+        "V27": {
+            "Missing_Values_Pct": 0.0,
+            "Skewness": -0.0383,
+            "Outliers_Pct": 13.7,
+            "Analyzer_Recommendation": {
+                "imputation_strategy": "no_imputation_needed"
+            }
+        },
+        "V28": {
+            "Missing_Values_Pct": 0.0,
+            "Skewness": 11.7765,
+            "Outliers_Pct": 10.61,
+            "Analyzer_Recommendation": {
+                "imputation_strategy": "no_imputation_needed"
+            }
+        },
+        "Amount": {
+            "Missing_Values_Pct": 0.0,
+            "Skewness": 18.3524,
+            "Outliers_Pct": 11.22,
+            "Analyzer_Recommendation": {
+                "imputation_strategy": "no_imputation_needed"
+            }
+        }
+    },
+    "preprocessor_insights": {},
+    "model_recommendations": {
+        "Primary_Models": [
+            "XGBoost Classifier",
+            "LightGBM Classifier",
+            "CatBoost Classifier",
+            "Random Forest Classifier"
+        ],
+        "Secondary_Models": [
+            "Ridge Classifier",
+            "Logistic Regression"
+        ],
+        "Reasoning": "Data has high skewness and many outliers. Decision: Tree-based and Gradient Boosting algorithms (XGBoost, LightGBM, CatBoost, Random Forest) ",
+        "Distortion_level": "High"
+    }
+}

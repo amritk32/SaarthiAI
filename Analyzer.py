@@ -22,6 +22,7 @@ class DataAnalyzer:
         self.cat_cols = self.df[self.features].select_dtypes(include=['object', 'category']).columns.tolist()
         
         self.insights = {}
+        self.categorical_insights = {}
 
         return None
         
@@ -66,7 +67,7 @@ class DataAnalyzer:
             elif missing_pct < 5.0:
                 # 1) < 5% -> Imputation (Based on outliers and normal distribution percentage)
                 if abs(skewness) > 0.9 or outliers_pct > 5.0:
-                    recomended_strategy = "medain"
+                    recomended_strategy = "median"
                     missing_action = "Impute -> (Suggestion: Median due to High Outliers/Skewness(threshold = 0.9))"
                 else:
                     recomended_strategy = "mean"
@@ -94,6 +95,29 @@ class DataAnalyzer:
 
         return self.insights
 
+    def analyze_categorical_columns(self):
+        self.cat_cols = self.df[self.features].select_dtypes(include = ['object','category']).columns.tolist()
+        encoder_Suggestion = ""
+        for col in self.cat_cols:
+            unique_count = self.analysis_df[col].nunique()
+            unique_pct = (unique_count/len(self.analysis_df))*100
+
+            missing_pct = self.analysis_df[col].isnull().sum()/len(self.analysis_df)*100
+
+            if unique_count == 2: encoder_Suggestion = "label_encoding"
+            elif unique_count <= 10: encoder_Suggestion = "one_hot_encoding"
+            elif unique_count <= 50 : encoder_Suggestion = "frequency_encoding"
+            else:  encoder_Suggestion = "drop"
+
+            self.categorical_insights[col] = {
+                'Unique_Values_Count' : unique_count,
+                'Unique_Pct' : round(unique_pct,4),
+                'Missing_Pct' : round(missing_pct,4),
+                # "Analyzer_Recomendation" : "most_frequent",
+                "Encoding_Suggestion" : encoder_Suggestion
+            }
+
+        return self.categorical_insights
 
 
 
