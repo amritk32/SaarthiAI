@@ -104,7 +104,7 @@ class DataAnalyzer:
 
             missing_pct = self.analysis_df[col].isnull().sum()/len(self.analysis_df)*100
 
-            if unique_count == 2: encoder_Suggestion = "label_encoding"
+            if unique_count == 2: encoder_Suggestion = "ordinal_encoding"
             elif unique_count <= 10: encoder_Suggestion = "one_hot_encoding"
             elif unique_count <= 50 : encoder_Suggestion = "frequency_encoding"
             else:  encoder_Suggestion = "drop"

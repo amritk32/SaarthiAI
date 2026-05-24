@@ -97,17 +97,23 @@ if uploaded_file is not None:
     analyzer = DataAnalyzer(df,target_column=target,task_type=task)
     
     missing_info = analyzer.analyze_numeric_columns()
+    cat_info = analyzer.analyze_categorical_columns()
     
     imputation_config = {}
+    cat_impute_config = {}
     
     numeric_cols = analyzer.num_cols
-    
+    categorical_cols = analyzer.cat_cols
+
     for col in numeric_cols:
 
         if col not in missing_info:
             continue
     
         missing_pct = missing_info[col]["Missing_Values_Pct"]
+
+        if missing_pct == 0:
+            continue
 
         if missing_pct > 0:
         
@@ -167,9 +173,38 @@ if uploaded_file is not None:
 
             imputation_config[col] = config
     
+    for col in categorical_cols:
+        if col not in cat_info:
+            continue
+
+        missing_vals = cat_info[col]["Missing_Pct"]
+        if missing_vals == 0:
+            continue
+
+        if missing_vals > 0:
+            st.markdown(f"### 📌 Column: {col}")
+            st.write(f"Missing Values: {round(missing_vals,2)}%")
+
+            strategy = st.selectbox(
+                f"Select Strategy for {col}",
+                [
+                    "most_frequent",
+                    "drop"
+                ],
+                key=f"{col}_cat_strategy"
+            )
+
+            config = {
+                "strategy": strategy
+            }
+            cat_impute_config[col] = config
+
+    
     # =====================================================
     # RUN PIPELINE BUTTON
     # =====================================================
+
+    
     
     run_pipeline_btn = st.button("🚀 Run NexusAI Pipeline")
     
@@ -193,7 +228,8 @@ if uploaded_file is not None:
                 uploaded_file=uploaded_file,
                 target=target,
                 task=task,
-                imputation_choice = imputation_config
+                imputation_choice = imputation_config,
+                catx_impute = cat_impute_config
             )
     
             # STORE RESULTS IN SESSION STATE
@@ -253,7 +289,7 @@ if uploaded_file is not None:
         # TRAIN MODELS BUTTON
         # =================================================
 
-
+        
         st.markdown("## 🚀 Train Recommended Models")
 
         model_choice = st.selectbox(
@@ -274,6 +310,7 @@ if uploaded_file is not None:
             # =========================================
             # MODEL RUNNER
             # =========================================
+            st.write(X_train_processed.dtypes)
 
             runner = RunModels(
                 dataframe=df,

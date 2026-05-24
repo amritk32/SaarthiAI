@@ -27,6 +27,7 @@ class Preprocessor:
         self.cat_fill_values = {}
         self.groupby_median_imputed = []
         self.dropped = []
+        self.cat_imputation_config = {}
         self.not_dropped = []
 
         
@@ -36,7 +37,7 @@ class Preprocessor:
 
         self.num_cols = self.df.select_dtypes(include = np.number).columns.tolist()
         # Categorical Preprocessing Still Pending
-        self.cat_cols = self.df.select_dtypes(include = ['object','category']).columns.tolist()
+        self.cat_cols = self.df.select_dtypes(exclude = np.number).columns.tolist()
         current_decision = ""
         for col in self.num_cols:
             if col in self.insights:
