@@ -7,11 +7,12 @@ from sklearn.preprocessing import LabelEncoder, OneHotEncoder, OrdinalEncoder
 
 
 class Preprocessor:
-    def __init__(self,X_train,y_train,insights,target_name,impute,cat_impute,cat_insights):
+    def __init__(self,X_train,y_train,insights,target_name,impute,cat_impute,cat_insights,danger_insights,danger_choice):
         self.df = X_train.copy()
         self.y_train = y_train
         self.imputation_choice = impute
         self.cat_impute_choice = cat_impute
+        self.danger_c = danger_choice
         self.target_name = target_name
         self.insights = insights
         self.categorical_insights = cat_insights
@@ -19,6 +20,7 @@ class Preprocessor:
         self.preprocessor_insights = {}
         self.median_imputed = []
         self.cat_dropped = []
+        self.danger = danger_insights
         self.mean_imputed = []
         self.cat_imputed = []
         self.constant_imputed = []
@@ -43,6 +45,12 @@ class Preprocessor:
             if col in self.insights:
                 missing_pct = self.insights[col]['Missing_Values_Pct']
                 skewness = analyzer_insights[col]['Skewness']
+
+                unique_count = self.df[col].nunique()
+                unique_ratio = unique_count/len(self.df)
+
+                # if (unique_ratio >= 0.95 and( 'id' in col.lower() or "name" in col.lower() or "uuid" in col.lower() or "serial" in col.lower())) :
+                #     self.df = self.df.drop(columns = [col])
                 
                 # 0% Missing - Skip
                 if missing_pct == 0:
@@ -241,6 +249,28 @@ class Preprocessor:
                 }
 
 
+#       Dangerous Columns Analysis
+        for col in self.df.columns:
+            if col not in self.danger:
+                continue
+
+            danger_col = self.danger[col]["Danger"]
+
+            if danger_col == "Highly_Cardinal":
+                if self.danger_c == "drop":
+                    action = "drop"
+                    self.df = self.df.drop(columns = [col])
+                else:
+                    action = "keep"
+                    continue
+
+                self.preprocessor_insights[col] = {
+                    "Column_Name" : col,
+                    "Danger" : "Highly_Cardinal",
+                    "Action" : action
+                }
+
+
         self.final_columns = self.df.columns.tolist()
         print("\n✨ Interactive Preprocessing Complete!")
         return self.df
@@ -306,7 +336,7 @@ class Preprocessor:
         
         # Categorical Transform
         for col , info in self.cat_fill_values.items():
-            if col not in X_test.columns : continue
+            if col not in X_test.columns : X_test[col] = np.nan
             if info["strategy"] == "most_frequent":
                 X_test[col] = X_test[col].fillna(info["value"])
         # Encoders
@@ -328,6 +358,15 @@ class Preprocessor:
                 X_test[col] =  X_test[col].fillna(0)
             elif encoder_type == "drop" :
                 X_test = X_test.drop(columns = [col], errors = "ignore") 
+
+        # Dangerous Columns Dropping
+        for col, info in self.danger.items():
+            if col not in X_test.columns : continue
+            if self.danger_c == "drop":
+                X_test = X_test.drop(columns = [col])
+            else:
+                continue
+
 
         X_test = X_test.reindex(columns = self.final_columns, fill_value = 0)
 

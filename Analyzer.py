@@ -12,6 +12,7 @@ class DataAnalyzer:
         self.df = dataframe.copy()
         self.X = dataframe.drop(columns=target_column)
         self.y = dataframe[target_column]
+        # self.dangerous_cols = []
         self.X_train , self.X_test , self.y_train, self.y_test = train_test_split(self.X,self.y,test_size=0.2,random_state=42) 
         self.target_column = target_column
         self.features = [col for col in self.df.columns if col != self.target_column]
@@ -22,6 +23,7 @@ class DataAnalyzer:
         self.cat_cols = self.df[self.features].select_dtypes(include=['object', 'category']).columns.tolist()
         
         self.insights = {}
+        self.dangerous = {}
         self.categorical_insights = {}
 
         return None
@@ -51,6 +53,9 @@ class DataAnalyzer:
             non_null = len(col_data.dropna())
             missing_count = col_data.isnull().sum()
             missing_pct = (missing_count / total_rows) * 100
+            
+
+            
             
             # Detect Skewness and Outliers % (calculated on non-null data)
             skewness = col_data.skew()
@@ -107,7 +112,7 @@ class DataAnalyzer:
             if unique_count == 2: encoder_Suggestion = "ordinal_encoding"
             elif unique_count <= 10: encoder_Suggestion = "one_hot_encoding"
             elif unique_count <= 50 : encoder_Suggestion = "frequency_encoding"
-            else:  encoder_Suggestion = "drop"
+            else:  encoder_Suggestion = "user_decision"
 
             self.categorical_insights[col] = {
                 'Unique_Values_Count' : unique_count,
@@ -118,6 +123,33 @@ class DataAnalyzer:
             }
 
         return self.categorical_insights
+    
+
+    def analyze_dangerous_columns(self):
+        for col in self.analysis_df:
+            if col == self.target_column:
+                continue
+
+            unique_ratio = self.df[col].nunique()/len(self.analysis_df)
+            col_lower = col.lower()
+
+            suspicious_keywords = [
+                "id",
+                "uuid",
+                "serial",
+                "index",
+                "key"
+            ]
+            if (unique_ratio > 0.95 and any(k in col_lower for k in suspicious_keywords)):
+
+                self.dangerous[col] = {
+                    "Column_Name" : col,
+                    "Cardinality_Ratio" : unique_ratio,
+                    "Danger" : "Highly_Cardinal",
+                    "Analyzer_Suggestion" : "Drop"
+                }
+
+        return self.dangerous
 
 
 

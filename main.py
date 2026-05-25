@@ -1,5 +1,5 @@
 
-def run_pipeline(uploaded_file, target, task, imputation_choice,catx_impute):
+def run_pipeline(uploaded_file, target, task, imputation_choice,catx_impute,danger_choicex):
     import pandas as pd
     from logs import ExperimentLogs
     from Analyzer import DataAnalyzer, ModelRecommender
@@ -16,6 +16,7 @@ def run_pipeline(uploaded_file, target, task, imputation_choice,catx_impute):
 
     analyzer_insights = brain.analyze_numeric_columns()
     catx_insights = brain.analyze_categorical_columns()
+    danger_insigtsx = brain.analyze_dangerous_columns()
 
     preprocessor = Preprocessor(
         brain.X_train,
@@ -24,7 +25,9 @@ def run_pipeline(uploaded_file, target, task, imputation_choice,catx_impute):
         target,
         impute=imputation_choice,
         cat_impute = catx_impute,
-        cat_insights = catx_insights
+        cat_insights = catx_insights,
+        danger_insights = danger_insigtsx,
+        danger_choice = danger_choicex
     )
 
     X_train_processed = preprocessor.fit_transform(analyzer_insights)

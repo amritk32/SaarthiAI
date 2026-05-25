@@ -19,15 +19,235 @@ layout="wide"
 )
 
 # =========================================================
+# CUSTOM CSS - NEXUS AI MODERN UI
+# =========================================================
+
+st.markdown("""
+<style>
+
+/* ================================
+MAIN APP
+================================ */
+
+.stApp {
+    background: linear-gradient(
+        135deg,
+        #0f172a 0%,
+        #111827 50%,
+        #020617 100%
+    );
+    color: white;
+}
+
+/* ================================
+GLOBAL TEXT
+================================ */
+
+html, body, [class*="css"] {
+    font-family: 'Inter', sans-serif;
+}
+
+/* ================================
+HEADINGS
+================================ */
+
+h1 {
+    font-size: 3rem !important;
+    font-weight: 800 !important;
+    color: #ffffff !important;
+    letter-spacing: -1px;
+}
+
+h2, h3 {
+    color: #e2e8f0 !important;
+}
+
+/* ================================
+CARDS
+================================ */
+
+.block-container {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+    max-width: 1400px;
+}
+
+[data-testid="stVerticalBlock"] > div {
+    border-radius: 20px;
+}
+
+/* ================================
+SECTION CONTAINERS
+================================ */
+
+.nexus-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    backdrop-filter: blur(18px);
+    padding: 24px;
+    border-radius: 24px;
+    margin-bottom: 25px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.35);
+}
+
+/* ================================
+BUTTONS
+================================ */
+
+.stButton > button {
+    width: 100%;
+    border-radius: 14px;
+    height: 3.2rem;
+    border: none;
+    background: linear-gradient(
+        90deg,
+        #06b6d4,
+        #3b82f6
+    );
+    color: white;
+    font-weight: 700;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+.stButton > button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0px 10px 25px rgba(59,130,246,0.45);
+}
+
+/* ================================
+INPUTS
+================================ */
+
+.stSelectbox div[data-baseweb="select"] {
+    background-color: rgba(255,255,255,0.06);
+    border-radius: 12px;
+}
+
+.stMultiSelect div[data-baseweb="select"] {
+    background-color: rgba(255,255,255,0.06);
+    border-radius: 12px;
+}
+
+.stNumberInput input {
+    background-color: rgba(255,255,255,0.06);
+    border-radius: 10px;
+    color: white;
+}
+
+/* ================================
+FILE UPLOADER
+================================ */
+
+[data-testid="stFileUploader"] {
+    background: rgba(255,255,255,0.04);
+    border-radius: 20px;
+    padding: 20px;
+    border: 1px dashed rgba(255,255,255,0.15);
+}
+
+/* ================================
+DATAFRAME
+================================ */
+
+[data-testid="stDataFrame"] {
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+/* ================================
+SUCCESS / ALERTS
+================================ */
+
+.stSuccess {
+    border-radius: 12px;
+}
+
+.stAlert {
+    border-radius: 12px;
+}
+
+/* ================================
+SIDEBAR
+================================ */
+
+section[data-testid="stSidebar"] {
+    background: #020617;
+    border-right: 1px solid rgba(255,255,255,0.08);
+}
+
+/* ================================
+SCROLLBAR
+================================ */
+
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #111827;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #334155;
+    border-radius: 20px;
+}
+
+/* ================================
+METRIC STYLE
+================================ */
+
+.metric-card {
+    background: rgba(255,255,255,0.05);
+    border-radius: 20px;
+    padding: 18px;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.08);
+}
+
+.metric-title {
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+.metric-value {
+    font-size: 28px;
+    font-weight: 700;
+    color: white;
+}
+
+</style>
+""", unsafe_allow_html=True)
+
+# =========================================================
 # 
 # HEADER
 # 
 # =========================================================
 
-st.title("🧠 NexusAI")
-st.subheader("AI Assisted Intelligent Machine Learning Pipeline")
+# =========================================================
+# HERO SECTION
+# =========================================================
 
-st.markdown("---")
+st.markdown("""
+<div class="nexus-card">
+
+<h1>🧠 NexusAI</h1>
+
+<h3>
+AI Assisted Intelligent Machine Learning Pipeline
+</h3>
+
+<p style="
+color:#94a3b8;
+font-size:18px;
+margin-top:10px;
+">
+Automated preprocessing • Intelligent model recommendation • AI reasoning engine
+</p>
+
+</div>
+""", unsafe_allow_html=True)
 
 # =========================================================
 # 
@@ -53,6 +273,26 @@ if uploaded_file is not None:
 # -------------------------------
 
     df = pd.read_csv(uploaded_file)
+
+    col1, col2, col3 = st.columns(3)
+
+    with col1:
+        st.markdown(f"""
+        <div class="metric-card">
+            <div class="metric-title">Rows</div>
+            <div class="metric-value">{df.shape[0]}</div>
+        </div>
+        """, unsafe_allow_html=True)
+
+    with col2:
+        st.markdown(f"""
+        <div class="metric-card">
+            <div class="metric-title">Columns</div>
+            <div class="metric-value">{df.shape[1]}</div>
+        </div>
+        """, unsafe_allow_html=True)
+
+    
     
     st.success("✅ Dataset Uploaded Successfully!")
     
@@ -83,6 +323,14 @@ if uploaded_file is not None:
         "🧠 Select Machine Learning Task",
         ["regression", "classification"]
     )
+
+    with col3:
+        st.markdown(f"""
+        <div class="metric-card">
+            <div class="metric-title">Task Type</div>
+            <div class="metric-value">{task.upper()}</div>
+        </div>
+        """, unsafe_allow_html=True)
     
     st.markdown("---")
 
@@ -92,6 +340,7 @@ if uploaded_file is not None:
 
 # =====================================================
 
+    st.markdown('<div class = nexus-card',unsafe_allow_html=True)
     st.markdown("## 🛠️ Preprocessor Engine")
     
     analyzer = DataAnalyzer(df,target_column=target,task_type=task)
@@ -199,10 +448,20 @@ if uploaded_file is not None:
             }
             cat_impute_config[col] = config
 
+
+    st.markdown('</div>',unsafe_allow_html=True)
+
     
     # =====================================================
     # RUN PIPELINE BUTTON
     # =====================================================
+
+    
+
+    dangerous_cols = analyzer.analyze_dangerous_columns()
+    drop_cols = st.multiselect("Select Columns to Drop (Highly_Cardinal) ", list(dangerous_cols))
+    danger_config = "keep"
+    # df = df.drop(columns = drop_cols)
 
     
     
@@ -223,13 +482,18 @@ if uploaded_file is not None:
                     )
 
                     st.stop()
-    
+            
+
+            if len(drop_cols) > 0:
+                danger_config = "drop"
+
             results = run_pipeline(
                 uploaded_file=uploaded_file,
                 target=target,
                 task=task,
                 imputation_choice = imputation_config,
-                catx_impute = cat_impute_config
+                catx_impute = cat_impute_config,
+                danger_choicex = danger_config
             )
     
             # STORE RESULTS IN SESSION STATE
@@ -244,7 +508,7 @@ if uploaded_file is not None:
     # =====================================================
     # SHOW RESULTS AFTER PIPELINE RUNS
     # =====================================================
-    
+    st.markdown('<div class = nexus-card',unsafe_allow_html=True)
     if st.session_state.get("pipeline_ran", False):
     
         results = st.session_state["results"]
@@ -282,7 +546,7 @@ if uploaded_file is not None:
         st.json(results["models"])
     
         st.markdown("---")
-    
+        st.markdown('</div>',unsafe_allow_html=True)
 
     
         # =================================================
@@ -310,7 +574,7 @@ if uploaded_file is not None:
             # =========================================
             # MODEL RUNNER
             # =========================================
-            st.write(X_train_processed.dtypes)
+            # st.write(X_train_processed.dtypes)
 
             runner = RunModels(
                 dataframe=df,
@@ -345,7 +609,16 @@ if uploaded_file is not None:
                 
                     model_name = model.name
                     trained_models[model_name] = model
-                    st.write(f"Training {model_name}...")
+                    progress_bar = st.progress(0)
+                    status = st.empty()
+
+                    total_models = len(models_to_train)
+
+                    for idx, model in enumerate(models_to_train):
+                    
+                        status.info(f"Training {model.name}...")
+
+                        progress_bar.progress((idx + 1)/total_models)
 
                     # TRAIN
                     model.fit(
@@ -409,19 +682,63 @@ if uploaded_file is not None:
 
             st.success("✅ Training Completed!")
 
+            st.markdown('<div class = nexus-card',unsafe_allow_html=True)
             st.markdown("## 🏆 Final Leaderboard")
 
             st.dataframe(
-                leaderboard_df,
+                leaderboard_df.style.highlight_max(axis = 0),
                 use_container_width=True
             )
     
         st.markdown("---")
+        st.markdown('</div>',unsafe_allow_html=True)
+
     
         # =================================================
         # AI REASONING ENGINE
         # =================================================
-    
+        st.markdown('<div class = nexus-card',unsafe_allow_html=True)
         st.markdown("## 🧠 NexusAI Reasoning Engine")
     
         st.write(results["ai_response"])
+        st.markdown('</div>',unsafe_allow_html=True)
+
+        # =========================================================
+# SIDEBAR
+# =========================================================
+
+    with st.sidebar:
+
+        st.markdown("""
+        # 🧠 NexusAI
+
+        ### AI Driven Machine Learning Pipeline
+
+        ---
+
+        ## ⚡ Features
+
+        ✅ Smart preprocessing  
+        ✅ Missing value handling  
+        ✅ Intelligent encoding  
+        ✅ AI model recommendation  
+        ✅ Automated training  
+        ✅ Leaderboard generation  
+        ✅ AI reasoning engine
+
+        ---
+
+        ## 🚀 Workflow
+
+        1. Upload Dataset  
+        2. Select Target  
+        3. Configure Preprocessing  
+        4. Run Pipeline  
+        5. Train Models  
+        6. Analyze Results
+
+        ---
+
+        ### Built with ❤️ using
+        Streamlit + Scikit-Learn
+        """)
