@@ -609,28 +609,23 @@ if uploaded_file is not None:
                 
                     model_name = model.name
                     trained_models[model_name] = model
-                    progress_bar = st.progress(0)
+                    # progress_bar = st.progress(0)
                     status = st.empty()
 
                     total_models = len(models_to_train)
 
-                    for idx, model in enumerate(models_to_train):
                     
-                        status.info(f"Training {model.name}...")
-
-                        progress_bar.progress((idx + 1)/total_models)
-
+                    status.info(f"Training {model.name}...")
+                    # progress_bar.progress((1)/total_models)
                     # TRAIN
                     model.fit(
                         X_train_processed,
                         y_train
                     )
-
                     # PREDICT
                     preds = model.predict(
                         X_test_processed
                     )
-
                     # REGRESSION
                     if task == "regression":
                     
@@ -638,9 +633,7 @@ if uploaded_file is not None:
                             y_test,
                             preds
                         ) 
-
                         metric_name = "R2_Score"
-
                     # CLASSIFICATION
                     else:
                     
@@ -649,9 +642,7 @@ if uploaded_file is not None:
                             preds,
                             average = "binary" if runner.num_classes == 2 else "weighted"
                         )
-
                         metric_name = "F1_Score"
-
                     leaderboard.append({
                         "Model": model_name,
                         metric_name: round(score, 4)
@@ -682,16 +673,16 @@ if uploaded_file is not None:
 
             st.success("✅ Training Completed!")
 
-            st.markdown('<div class = nexus-card',unsafe_allow_html=True)
+            # st.markdown('<div class = nexus-card',unsafe_allow_html=True)
             st.markdown("## 🏆 Final Leaderboard")
 
             st.dataframe(
-                leaderboard_df.style.highlight_max(axis = 0),
+                leaderboard_df,
                 use_container_width=True
             )
     
         st.markdown("---")
-        st.markdown('</div>',unsafe_allow_html=True)
+        # st.markdown('</div>',unsafe_allow_html=True)
 
     
         # =================================================
