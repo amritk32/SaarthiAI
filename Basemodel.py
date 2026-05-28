@@ -7,6 +7,7 @@ class Train:
         self.name = name
         self.num_classes = num_classes
         self.task = task
+        self.model_performance = {}
 
         self.model = model
         self.param_grid = param_grid
@@ -20,7 +21,7 @@ class Train:
             self.model,
             self.param_grid,
             # n_iter = 10,
-            cv=2,
+            cv=4,
             scoring=scoring,
             n_jobs=-1,
             verbose=2
@@ -51,7 +52,13 @@ class Train:
             print("\nConfusion Matrix: \n",confusion_matrix(y_test,self.y_pred))
             print("\nClassification Report: \n",classification_report(y_test,self.y_pred))
 
-            return self.accuracy, self.f1
+            self.model_performance = {
+                "task" : "classification",
+                "model" : self.name,
+                "F1_Score" : self.f1
+            }
+
+            return self.model_performance
         
         else:
             self.mse = mean_squared_error(y_test,self.y_pred)
@@ -63,7 +70,13 @@ class Train:
             print("\nMean Absolute Error: \n",self.mae)
             print("\nR2 Score: \n",self.r2)
 
-            return self.mse, self.r2
+            self.model_performance = {
+                "task" : "regression",
+                "model" : self.name,
+                "R2_Score" : self.r2
+            }
+
+            return self.model_performance
         
     def fit(self,X_train,y_train):
         self.train(X_train,y_train)

@@ -127,6 +127,8 @@ class Preprocessor:
                                 self.df[col] = self.df[col].fillna(
                                 self.df[group_col].map(mapping)
                                 )
+
+                                self.df[col] = self.df.fillna(self.df[col].mean())
                             else:
                                 mapping = self.df.groupby(group_col)[col].median().to_dict()
                                 self.fill_values[col] = {
@@ -139,6 +141,7 @@ class Preprocessor:
                                 self.df[col] = self.df[col].fillna(
                                 self.df[group_col].map(mapping)
                                 )
+                                self.df[col] = self.df.fillna(self.df[col].median())
                             print(f"✅ Filled '{col}' using {strategy} grouped by '{group_col}'.")
                         else:
                             print(f"❌ Column '{group_col}' not found. Skipping.")

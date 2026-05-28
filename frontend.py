@@ -493,7 +493,7 @@ if uploaded_file is not None:
                 task=task,
                 imputation_choice = imputation_config,
                 catx_impute = cat_impute_config,
-                danger_choicex = danger_config
+                danger_choicex = danger_config,
             )
     
             # STORE RESULTS IN SESSION STATE
@@ -647,6 +647,13 @@ if uploaded_file is not None:
                         "Model": model_name,
                         metric_name: round(score, 4)
                     })
+
+                st.session_state["model_performance"] = leaderboard
+                from logs import ExperimentLogs
+
+                logger = ExperimentLogs()
+                logger.log_model_insights(leaderboard)
+                logger.save_logs()
 
             # =========================================
             # FINAL REPORT

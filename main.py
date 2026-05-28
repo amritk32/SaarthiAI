@@ -5,6 +5,7 @@ def run_pipeline(uploaded_file, target, task, imputation_choice,catx_impute,dang
     from Analyzer import DataAnalyzer, ModelRecommender
     from Preprocessor import Preprocessor
     
+    
     uploaded_file.seek(0)
     df = pd.read_csv(uploaded_file)
 
@@ -17,6 +18,7 @@ def run_pipeline(uploaded_file, target, task, imputation_choice,catx_impute,dang
     analyzer_insights = brain.analyze_numeric_columns()
     catx_insights = brain.analyze_categorical_columns()
     danger_insigtsx = brain.analyze_dangerous_columns()
+    # model_performances = 
 
     preprocessor = Preprocessor(
         brain.X_train,
@@ -37,6 +39,7 @@ def run_pipeline(uploaded_file, target, task, imputation_choice,catx_impute,dang
     )
 
     preprocessor_insights = preprocessor.preprocessor_Insights()
+    
 
     model_rec = ModelRecommender(
         task_type=task,
@@ -52,7 +55,8 @@ def run_pipeline(uploaded_file, target, task, imputation_choice,catx_impute,dang
     logger.log_dataset_insights(
         analyzer_insights,
         preprocessor_insights,
-        model_recommendations
+        model_recommendations,
+        # model_performances
     )
 
 
