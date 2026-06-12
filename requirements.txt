@@ -1,0 +1,13 @@
+streamlit
+pandas
+nupy
+scikit-learn
+xgboost
+lightgbm
+catboost
+langchain
+google-generativeai
+logs
+json
+torch
+os
