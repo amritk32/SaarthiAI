@@ -13,8 +13,8 @@ from sklearn.metrics import mean_squared_error,accuracy_score,f1_score,r2_score
 # =========================================================
 
 st.set_page_config(
-page_title="NexusAI",
-page_icon="🧠",
+page_title="SaarthiAI",
+page_icon="🦚",
 layout="wide"
 )
 
@@ -232,7 +232,7 @@ METRIC STYLE
 st.markdown("""
 <div class="nexus-card">
 
-<h1>🧠 NexusAI</h1>
+<h1>🦚 Saarthi AI</h1>
 
 <h3>
 AI Assisted Intelligent Machine Learning Pipeline
@@ -341,7 +341,7 @@ if uploaded_file is not None:
 # =====================================================
 
     st.markdown('<div class = nexus-card',unsafe_allow_html=True)
-    st.markdown("## 🛠️ Preprocessor Engine")
+    st.markdown("## 🛠️ Machine Learning Engine")
     
     analyzer = DataAnalyzer(df,target_column=target,task_type=task)
     
@@ -465,7 +465,7 @@ if uploaded_file is not None:
 
     
     
-    run_pipeline_btn = st.button("🚀 Run NexusAI Pipeline")
+    run_pipeline_btn = st.button("🚀 Run Saarthi AI Pipeline")
     
     if run_pipeline_btn:
     
@@ -696,7 +696,7 @@ if uploaded_file is not None:
         # AI REASONING ENGINE
         # =================================================
         st.markdown('<div class = nexus-card',unsafe_allow_html=True)
-        st.markdown("## 🧠 NexusAI Reasoning Engine")
+        st.markdown("## 🧠 Gen AI Reasoning Engine")
     
         st.write(results["ai_response"])
         st.markdown('</div>',unsafe_allow_html=True)
@@ -708,9 +708,9 @@ if uploaded_file is not None:
     with st.sidebar:
 
         st.markdown("""
-        # 🧠 NexusAI
+        # 🦚 Saarthi AI
 
-        ### AI Driven Machine Learning Pipeline
+        ### GenAI Assisted Intelligent Machine Learning Pipeline    
 
         ---
 
@@ -719,7 +719,7 @@ if uploaded_file is not None:
         ✅ Smart preprocessing  
         ✅ Missing value handling  
         ✅ Intelligent encoding  
-        ✅ AI model recommendation  
+        ✅ Model recommendation layer  
         ✅ Automated training  
         ✅ Leaderboard generation  
         ✅ AI reasoning engine

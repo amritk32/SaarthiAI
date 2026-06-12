@@ -44,23 +44,23 @@ class classifiers:
     def get_catboost_classifier_model():
         pipeline = Pipeline([
             ('scaler', StandardScaler()),
-            ('model', CatBoostClassifier(silent=True, random_seed=42))
+            ('model', CatBoostClassifier(silent=True, random_seed=42,thread_count=-1))
         ])
 
         param_grid = {
-            'depth': [4, 6, 10],
-            'learning_rate': [0.01, 0.05, 0.1],
-            'iterations': [500, 1000]
+            'model__depth': [4, 6],
+            'model__learning_rate':  [0.05, 0.1],
+            'model__iterations': [250, 500]
         }
 
         return Train("CatBoost Classifier", pipeline, param_grid, 'classification')
     
     def get_rf_model():
-        model = RandomForestClassifier(random_state=42)
+        model = RandomForestClassifier(random_state=42,n_jobs=-1)
 
         param_grid = {
-            'n_estimators': [100, 200,300],
-            'max_depth': [None, 10,15],
+            'n_estimators': [100],
+            'max_depth': [5,8],
             'min_samples_split': [2, 5],
             'min_samples_leaf': [1, 2]
         }
@@ -78,13 +78,13 @@ class classifiers:
             model = XGBClassifier(
                 objective = 'multi:softmax',
                 num_class = num_classes,
-                eval_metric = 'logloss',
+                eval_metric = 'mlogloss',
                 random_state = 42
             )
 
         param_grid = {
             'n_estimators': [100, 200,300],
-            'max_depth': [3, 6, 15],
+            'max_depth': [3, 6, 8],
             'learning_rate': [0.01, 0.1, 0.2],
             'subsample': [0.8, 1.0]
         }
@@ -96,22 +96,24 @@ class classifiers:
         if num_classes == 2:
          model = LGBMClassifier(
                 objective = 'binary',
-                eval_metric = 'logloss',
+                metric = 'binary_logloss',
+                n_jobs = 1,
                 random_state = 42
             )
         else:
             model = LGBMClassifier(
                 objective = 'multiclass',
                 num_class = num_classes,
-                eval_metric = 'logloss',
+                metric = 'multi_logloss',
+                n_jobs = 1,
                 random_state = 42
             )
 
         param_grid = {
             'n_estimators': [100, 200],
-            'learning_rate': [0.01, 0.1, 0.2],
+            'learning_rate': [0.1, 0.2],
             'num_leaves': [31, 50],
-            'max_depth': [-1, 10, 20]
+            'max_depth': [4, 8]
         }
 
         return Train("LightGBM", model, param_grid, 'classification',num_classes)

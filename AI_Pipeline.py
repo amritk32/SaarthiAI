@@ -2,6 +2,7 @@ from langchain_core.prompts import PromptTemplate
 from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_ollama import ChatOllama
 from pydantic import BaseModel
+from langchain_core.output_parsers import JsonOutputParser
 from logs import ExperimentLogs
 
 import json
@@ -29,7 +30,7 @@ if not USE_LOCAL_LLM:
         model="gemini-2.5-flash",
         api_key="AIzaSyDrgfk2RE92aFrN7XLkNmhCLf0rTkRFzQA",
         temperature=0.1,
-        max_output_tokens=1200,
+        max_output_tokens=4000,
     )
 
 # =========================================================
@@ -72,11 +73,6 @@ class MetaData(BaseModel):
 
     reasoning: str = ""
 
-# =========================================================
-# STRUCTURED LLM
-# =========================================================
-
-structured_LLM = LLM.with_structured_output(MetaData)
 
 # =========================================================
 # CONTEXT COMPRESSION
@@ -90,15 +86,18 @@ compressed_preprocessor = str(preprocessor_logs)[:4000]
 # PROMPT TEMPLATE
 # =========================================================
 
+parser = JsonOutputParser(pydantic_object=MetaData)
+
 prompt = PromptTemplate(
     input_variables=[
         "analyzer",
-        "preprocessor"
+        "preprocessor",
+        "format_instructions"
     ],
 
     template="""
 
-You are NexusAI,
+You are SaarthiAI,
 an elite AI and Machine Learning Engineer.
 
 You specialize in:
@@ -139,22 +138,12 @@ IMPORTANT RULES:
 - Be highly analytical.
 - Explain clearly.
 - Avoid hallucinations.
-- Never return invalid JSON.
 
 =========================================================
 
-RETURN STRICTLY THIS JSON FORMAT:
-
-{{
-    "risky_columns": [],
-
-    "preprocessing_mismatches": {{}},
-
-    "improvement_suggestions": [],
-
-    "reasoning": ""
-}}
-
+CRITICAL : You must write a detailed 'reasoning' field (5 - 10) sentences minimum 
+Explain your thought process step by step do not leave the field empty
+{format_instructions}
 """
 )
 
@@ -162,25 +151,29 @@ RETURN STRICTLY THIS JSON FORMAT:
 # FINAL PROMPT
 # =========================================================
 
-formatted_prompt = prompt.format(
-    analyzer=compressed_analyzer,
-    preprocessor=compressed_preprocessor
-)
-
-# =========================================================
-# SAFE INVOCATION
-# =========================================================
+chain = prompt | LLM | parser
 
 try:
+    response = chain.invoke({
+        "analyzer" : compressed_analyzer,
+        "preprocessor" : compressed_preprocessor,
+        "format_instructions" : parser.get_format_instructions()
+    })
 
-    response = structured_LLM.invoke(formatted_prompt)
-
-    print("\n========== NEXUS AI RESPONSE ==========\n")
-
-    print(response)
+    print("\n=====Saarthi AI response=====\n")
+    print("Risky Columns: ",response.get("risky_columns"))
+    print("Mismatches: ",response.get("preprocessing_mismatches"))
+    print("Suggestions: ",response.get("improvement_suggestions"))
+    print("\n=====Reasoning=====\n")
+    print(response.get("reasoning"))
 
 except Exception as e:
+    print("\nLLM Error: \n",str(e))
 
-    print("\nLLM ERROR:\n")
+    raw = (prompt|LLM).invoke({
+        "analyzer" : compressed_analyzer,
+        "preprocessor" : compressed_preprocessor,
+        "format_instructions" : parser.get_format_instructions(),
+    })
 
-    print(str(e))
+    print("\nRAW Output: \n",raw.content)

@@ -14,7 +14,10 @@ class Train:
 
     def train(self, X_train, y_train):
         if self.task == 'classification':
-            scoring = 'f1_weighted'
+            if self.num_classes == 2:
+                scoring = 'f1'
+            else:
+                scoring = 'f1_weighted'
         else:
             scoring = 'neg_mean_squared_error'
         self.grid = GridSearchCV(
@@ -86,11 +89,5 @@ class Train:
     def predict(self,X_test):
         return self.best_model.predict(X_test)
 
-    def plot(self, y_test):
-        plt.figure(figsize=(10, 4))
-        plt.plot(y_test[:100], label='Actual', marker='o')
-        plt.plot(self.y_pred[:100], label='Predicted', marker='x')
-        plt.title(f"{self.name} - Actual vs Predicted")
-        plt.legend()
-        plt.show()
+    
 
