@@ -7,4 +7,3 @@ lightgbm
 catboost
 langchain
 google-generativeai
-libgomp1
