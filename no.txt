@@ -1,3 +1,0 @@
-web: streamlit run frontend.py
---server.port = $PORT
---server.addreess=0.0.0.0
