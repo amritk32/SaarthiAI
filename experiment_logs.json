@@ -1,259 +1,474 @@
 {
     "dataset_insights": {
-        "Time": {
+        "Id": {
             "Missing_Values_Pct": 0.0,
-            "Skewness": -0.0361,
+            "Skewness": 0.0009,
             "Outliers_Pct": 0.0,
             "Analyzer_Recommendation": {
                 "imputation_strategy": "no_imputation_needed"
             }
         },
-        "V1": {
+        "MSSubClass": {
             "Missing_Values_Pct": 0.0,
-            "Skewness": -3.3203,
-            "Outliers_Pct": 2.48,
+            "Skewness": 1.4388,
+            "Outliers_Pct": 7.19,
             "Analyzer_Recommendation": {
                 "imputation_strategy": "no_imputation_needed"
             }
         },
-        "V2": {
+        "LotFrontage": {
+            "Missing_Values_Pct": 18.58,
+            "Skewness": 2.4068,
+            "Outliers_Pct": 7.15,
+            "Analyzer_Recommendation": {
+                "imputation_strategy": "user_decision"
+            }
+        },
+        "LotArea": {
             "Missing_Values_Pct": 0.0,
-            "Skewness": -4.8268,
-            "Outliers_Pct": 4.75,
+            "Skewness": 11.9581,
+            "Outliers_Pct": 4.62,
             "Analyzer_Recommendation": {
                 "imputation_strategy": "no_imputation_needed"
             }
         },
-        "V3": {
+        "OverallQual": {
             "Missing_Values_Pct": 0.0,
-            "Skewness": -2.2194,
-            "Outliers_Pct": 1.18,
+            "Skewness": 0.1966,
+            "Outliers_Pct": 0.17,
             "Analyzer_Recommendation": {
                 "imputation_strategy": "no_imputation_needed"
             }
         },
-        "V4": {
+        "OverallCond": {
             "Missing_Values_Pct": 0.0,
-            "Skewness": 0.6778,
-            "Outliers_Pct": 3.91,
+            "Skewness": 0.7332,
+            "Outliers_Pct": 8.48,
             "Analyzer_Recommendation": {
                 "imputation_strategy": "no_imputation_needed"
             }
         },
-        "V5": {
+        "YearBuilt": {
             "Missing_Values_Pct": 0.0,
-            "Skewness": -2.9286,
-            "Outliers_Pct": 4.32,
+            "Skewness": -0.6234,
+            "Outliers_Pct": 0.43,
             "Analyzer_Recommendation": {
                 "imputation_strategy": "no_imputation_needed"
             }
         },
-        "V6": {
+        "YearRemodAdd": {
             "Missing_Values_Pct": 0.0,
-            "Skewness": 1.9777,
-            "Outliers_Pct": 8.08,
+            "Skewness": -0.5081,
+            "Outliers_Pct": 0.0,
             "Analyzer_Recommendation": {
                 "imputation_strategy": "no_imputation_needed"
             }
         },
-        "V7": {
+        "MasVnrArea": {
+            "Missing_Values_Pct": 0.51,
+            "Skewness": 2.2864,
+            "Outliers_Pct": 6.63,
+            "Analyzer_Recommendation": {
+                "imputation_strategy": "median"
+            }
+        },
+        "BsmtFinSF1": {
             "Missing_Values_Pct": 0.0,
-            "Skewness": 3.7446,
-            "Outliers_Pct": 3.13,
+            "Skewness": 1.8621,
+            "Outliers_Pct": 0.43,
             "Analyzer_Recommendation": {
                 "imputation_strategy": "no_imputation_needed"
             }
         },
-        "V8": {
+        "BsmtFinSF2": {
             "Missing_Values_Pct": 0.0,
-            "Skewness": -8.445,
-            "Outliers_Pct": 8.45,
+            "Skewness": 4.2179,
+            "Outliers_Pct": 11.22,
             "Analyzer_Recommendation": {
                 "imputation_strategy": "no_imputation_needed"
             }
         },
-        "V9": {
+        "BsmtUnfSF": {
             "Missing_Values_Pct": 0.0,
-            "Skewness": 0.5436,
-            "Outliers_Pct": 2.9,
+            "Skewness": 0.9106,
+            "Outliers_Pct": 1.8,
             "Analyzer_Recommendation": {
                 "imputation_strategy": "no_imputation_needed"
             }
         },
-        "V10": {
+        "TotalBsmtSF": {
             "Missing_Values_Pct": 0.0,
-            "Skewness": 1.2121,
-            "Outliers_Pct": 3.36,
+            "Skewness": 1.7239,
+            "Outliers_Pct": 4.02,
             "Analyzer_Recommendation": {
                 "imputation_strategy": "no_imputation_needed"
             }
         },
-        "V11": {
+        "1stFlrSF": {
             "Missing_Values_Pct": 0.0,
-            "Skewness": 0.3595,
-            "Outliers_Pct": 0.27,
+            "Skewness": 1.4222,
+            "Outliers_Pct": 1.11,
             "Analyzer_Recommendation": {
                 "imputation_strategy": "no_imputation_needed"
             }
         },
-        "V12": {
+        "2ndFlrSF": {
             "Missing_Values_Pct": 0.0,
-            "Skewness": -2.2813,
-            "Outliers_Pct": 5.4,
+            "Skewness": 0.8012,
+            "Outliers_Pct": 0.09,
             "Analyzer_Recommendation": {
                 "imputation_strategy": "no_imputation_needed"
             }
         },
-        "V13": {
+        "LowQualFinSF": {
             "Missing_Values_Pct": 0.0,
-            "Skewness": 0.0676,
-            "Outliers_Pct": 1.21,
+            "Skewness": 9.1995,
+            "Outliers_Pct": 1.8,
             "Analyzer_Recommendation": {
                 "imputation_strategy": "no_imputation_needed"
             }
         },
-        "V14": {
+        "GrLivArea": {
             "Missing_Values_Pct": 0.0,
-            "Skewness": -1.9928,
-            "Outliers_Pct": 4.97,
+            "Skewness": 1.4251,
+            "Outliers_Pct": 1.97,
             "Analyzer_Recommendation": {
                 "imputation_strategy": "no_imputation_needed"
             }
         },
-        "V15": {
+        "BsmtFullBath": {
             "Missing_Values_Pct": 0.0,
-            "Skewness": -0.3081,
-            "Outliers_Pct": 1.01,
+            "Skewness": 0.612,
+            "Outliers_Pct": 0.09,
             "Analyzer_Recommendation": {
                 "imputation_strategy": "no_imputation_needed"
             }
         },
-        "V16": {
+        "BsmtHalfBath": {
             "Missing_Values_Pct": 0.0,
-            "Skewness": -1.1139,
-            "Outliers_Pct": 2.89,
+            "Skewness": 4.0058,
+            "Outliers_Pct": 5.65,
             "Analyzer_Recommendation": {
                 "imputation_strategy": "no_imputation_needed"
             }
         },
-        "V17": {
+        "FullBath": {
             "Missing_Values_Pct": 0.0,
-            "Skewness": -3.9758,
-            "Outliers_Pct": 2.58,
+            "Skewness": 0.0382,
+            "Outliers_Pct": 0.0,
             "Analyzer_Recommendation": {
                 "imputation_strategy": "no_imputation_needed"
             }
         },
-        "V18": {
+        "HalfBath": {
             "Missing_Values_Pct": 0.0,
-            "Skewness": -0.2661,
-            "Outliers_Pct": 2.62,
+            "Skewness": 0.6513,
+            "Outliers_Pct": 0.0,
             "Analyzer_Recommendation": {
                 "imputation_strategy": "no_imputation_needed"
             }
         },
-        "V19": {
+        "BedroomAbvGr": {
             "Missing_Values_Pct": 0.0,
-            "Skewness": 0.1073,
-            "Outliers_Pct": 3.6,
+            "Skewness": 0.2899,
+            "Outliers_Pct": 2.23,
             "Analyzer_Recommendation": {
                 "imputation_strategy": "no_imputation_needed"
             }
         },
-        "V20": {
+        "KitchenAbvGr": {
             "Missing_Values_Pct": 0.0,
-            "Skewness": -1.9779,
-            "Outliers_Pct": 9.71,
+            "Skewness": 4.4451,
+            "Outliers_Pct": 4.79,
             "Analyzer_Recommendation": {
                 "imputation_strategy": "no_imputation_needed"
             }
         },
-        "V21": {
+        "TotRmsAbvGrd": {
             "Missing_Values_Pct": 0.0,
-            "Skewness": 3.6569,
-            "Outliers_Pct": 5.07,
+            "Skewness": 0.6873,
+            "Outliers_Pct": 2.14,
             "Analyzer_Recommendation": {
                 "imputation_strategy": "no_imputation_needed"
             }
         },
-        "V22": {
+        "Fireplaces": {
             "Missing_Values_Pct": 0.0,
-            "Skewness": -0.23,
-            "Outliers_Pct": 0.46,
+            "Skewness": 0.6375,
+            "Outliers_Pct": 0.34,
             "Analyzer_Recommendation": {
                 "imputation_strategy": "no_imputation_needed"
             }
         },
-        "V23": {
+        "GarageYrBlt": {
+            "Missing_Values_Pct": 5.48,
+            "Skewness": -0.6665,
+            "Outliers_Pct": 0.09,
+            "Analyzer_Recommendation": {
+                "imputation_strategy": "user_decision"
+            }
+        },
+        "GarageCars": {
             "Missing_Values_Pct": 0.0,
-            "Skewness": -6.2855,
-            "Outliers_Pct": 6.52,
+            "Skewness": -0.3897,
+            "Outliers_Pct": 0.34,
             "Analyzer_Recommendation": {
                 "imputation_strategy": "no_imputation_needed"
             }
         },
-        "V24": {
+        "GarageArea": {
             "Missing_Values_Pct": 0.0,
-            "Skewness": -0.5527,
-            "Outliers_Pct": 1.67,
+            "Skewness": 0.1091,
+            "Outliers_Pct": 1.54,
             "Analyzer_Recommendation": {
                 "imputation_strategy": "no_imputation_needed"
             }
         },
-        "V25": {
+        "WoodDeckSF": {
             "Missing_Values_Pct": 0.0,
-            "Skewness": -0.4172,
-            "Outliers_Pct": 1.89,
+            "Skewness": 1.5873,
+            "Outliers_Pct": 2.57,
             "Analyzer_Recommendation": {
                 "imputation_strategy": "no_imputation_needed"
             }
         },
-        "V26": {
+        "OpenPorchSF": {
             "Missing_Values_Pct": 0.0,
-            "Skewness": 0.5793,
-            "Outliers_Pct": 1.96,
+            "Skewness": 2.3319,
+            "Outliers_Pct": 5.14,
             "Analyzer_Recommendation": {
                 "imputation_strategy": "no_imputation_needed"
             }
         },
-        "V27": {
+        "EnclosedPorch": {
             "Missing_Values_Pct": 0.0,
-            "Skewness": -0.0383,
+            "Skewness": 3.1639,
             "Outliers_Pct": 13.7,
             "Analyzer_Recommendation": {
                 "imputation_strategy": "no_imputation_needed"
             }
         },
-        "V28": {
+        "3SsnPorch": {
             "Missing_Values_Pct": 0.0,
-            "Skewness": 11.7765,
-            "Outliers_Pct": 10.61,
+            "Skewness": 9.8339,
+            "Outliers_Pct": 1.71,
             "Analyzer_Recommendation": {
                 "imputation_strategy": "no_imputation_needed"
             }
         },
-        "Amount": {
+        "ScreenPorch": {
             "Missing_Values_Pct": 0.0,
-            "Skewness": 18.3524,
-            "Outliers_Pct": 11.22,
+            "Skewness": 4.0904,
+            "Outliers_Pct": 8.3,
+            "Analyzer_Recommendation": {
+                "imputation_strategy": "no_imputation_needed"
+            }
+        },
+        "PoolArea": {
+            "Missing_Values_Pct": 0.0,
+            "Skewness": 14.3961,
+            "Outliers_Pct": 0.51,
+            "Analyzer_Recommendation": {
+                "imputation_strategy": "no_imputation_needed"
+            }
+        },
+        "MiscVal": {
+            "Missing_Values_Pct": 0.0,
+            "Skewness": 22.0536,
+            "Outliers_Pct": 3.77,
+            "Analyzer_Recommendation": {
+                "imputation_strategy": "no_imputation_needed"
+            }
+        },
+        "MoSold": {
+            "Missing_Values_Pct": 0.0,
+            "Skewness": 0.2418,
+            "Outliers_Pct": 0.0,
+            "Analyzer_Recommendation": {
+                "imputation_strategy": "no_imputation_needed"
+            }
+        },
+        "YrSold": {
+            "Missing_Values_Pct": 0.0,
+            "Skewness": 0.0826,
+            "Outliers_Pct": 0.0,
             "Analyzer_Recommendation": {
                 "imputation_strategy": "no_imputation_needed"
             }
         }
     },
-    "preprocessor_insights": {},
+    "preprocessor_insights": {
+        "LotFrontage": {
+            "missing_pct": 18.58,
+            "skewness": 2.4068,
+            "strategy": "drop",
+            "fill_value": "Dropped Columns LotFrontage"
+        },
+        "MasVnrArea": {
+            "missing_pct": 0.51,
+            "skewness": 2.2864,
+            "strategy": "drop",
+            "fill_value": "Dropped Columns MasVnrArea"
+        },
+        "GarageYrBlt": {
+            "missing_pct": 5.48,
+            "skewness": -0.6665,
+            "strategy": "drop",
+            "fill_value": "Dropped Columns GarageYrBlt"
+        },
+        "MSZoning": {
+            "missing_pct": 0.0,
+            "encoding": "one_hot_encoding",
+            "imputation": null
+        },
+        "Street": {
+            "missing_pct": 0.0,
+            "encoding": "ordinal_encoding",
+            "imputation": null
+        },
+        "LotShape": {
+            "missing_pct": 0.0,
+            "encoding": "one_hot_encoding",
+            "imputation": null
+        },
+        "LandContour": {
+            "missing_pct": 0.0,
+            "encoding": "one_hot_encoding",
+            "imputation": null
+        },
+        "Utilities": {
+            "missing_pct": 0.0,
+            "encoding": "ordinal_encoding",
+            "imputation": null
+        },
+        "LotConfig": {
+            "missing_pct": 0.0,
+            "encoding": "one_hot_encoding",
+            "imputation": null
+        },
+        "LandSlope": {
+            "missing_pct": 0.0,
+            "encoding": "one_hot_encoding",
+            "imputation": null
+        },
+        "Neighborhood": {
+            "missing_pct": 0.0,
+            "encoding": "frequency_encoding",
+            "imputation": null
+        },
+        "Condition1": {
+            "missing_pct": 0.0,
+            "encoding": "one_hot_encoding",
+            "imputation": null
+        },
+        "Condition2": {
+            "missing_pct": 0.0,
+            "encoding": "one_hot_encoding",
+            "imputation": null
+        },
+        "BldgType": {
+            "missing_pct": 0.0,
+            "encoding": "one_hot_encoding",
+            "imputation": null
+        },
+        "HouseStyle": {
+            "missing_pct": 0.0,
+            "encoding": "one_hot_encoding",
+            "imputation": null
+        },
+        "RoofStyle": {
+            "missing_pct": 0.0,
+            "encoding": "one_hot_encoding",
+            "imputation": null
+        },
+        "RoofMatl": {
+            "missing_pct": 0.0,
+            "encoding": "one_hot_encoding",
+            "imputation": null
+        },
+        "Exterior1st": {
+            "missing_pct": 0.0,
+            "encoding": "frequency_encoding",
+            "imputation": null
+        },
+        "Exterior2nd": {
+            "missing_pct": 0.0,
+            "encoding": "frequency_encoding",
+            "imputation": null
+        },
+        "ExterQual": {
+            "missing_pct": 0.0,
+            "encoding": "one_hot_encoding",
+            "imputation": null
+        },
+        "ExterCond": {
+            "missing_pct": 0.0,
+            "encoding": "one_hot_encoding",
+            "imputation": null
+        },
+        "Foundation": {
+            "missing_pct": 0.0,
+            "encoding": "one_hot_encoding",
+            "imputation": null
+        },
+        "Heating": {
+            "missing_pct": 0.0,
+            "encoding": "one_hot_encoding",
+            "imputation": null
+        },
+        "HeatingQC": {
+            "missing_pct": 0.0,
+            "encoding": "one_hot_encoding",
+            "imputation": null
+        },
+        "CentralAir": {
+            "missing_pct": 0.0,
+            "encoding": "ordinal_encoding",
+            "imputation": null
+        },
+        "KitchenQual": {
+            "missing_pct": 0.0,
+            "encoding": "one_hot_encoding",
+            "imputation": null
+        },
+        "Functional": {
+            "missing_pct": 0.0,
+            "encoding": "one_hot_encoding",
+            "imputation": null
+        },
+        "PavedDrive": {
+            "missing_pct": 0.0,
+            "encoding": "one_hot_encoding",
+            "imputation": null
+        },
+        "SaleType": {
+            "missing_pct": 0.0,
+            "encoding": "one_hot_encoding",
+            "imputation": null
+        },
+        "SaleCondition": {
+            "missing_pct": 0.0,
+            "encoding": "one_hot_encoding",
+            "imputation": null
+        },
+        "Id": {
+            "Column_Name": "Id",
+            "Danger": "Highly_Cardinal",
+            "Action": "drop"
+        }
+    },
     "model_recommendations": {
         "Primary_Models": [
-            "XGBoost Classifier",
-            "LightGBM Classifier",
-            "CatBoost Classifier",
-            "Random Forest Classifier"
+            "XGBoost Regression",
+            "LightGBM Regression",
+            "CatBoost Regression",
+            "Random Forest Regression"
         ],
         "Secondary_Models": [
-            "Ridge Classifier",
-            "Logistic Regression"
+            "ElasticNet Regression ",
+            "Ridge Regression"
         ],
-        "Reasoning": "Data has high skewness and many outliers. Decision: Tree-based and Gradient Boosting algorithms (XGBoost, LightGBM, CatBoost, Random Forest) ",
+        "Reasoning": "High Skewness or Many Outliers detected. Decision: Tree-based and Gradient Boosting algorithms are recommended ",
         "Distortion_level": "High"
     },
     "model_results": [

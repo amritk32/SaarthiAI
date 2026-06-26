@@ -30,7 +30,7 @@ if not USE_LOCAL_LLM:
         model="gemini-2.5-flash",
         api_key="AIzaSyDrgfk2RE92aFrN7XLkNmhCLf0rTkRFzQA",
         temperature=0.1,
-        max_output_tokens=4000,
+        max_output_tokens=10000,
     )
 
 # =========================================================

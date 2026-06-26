@@ -65,8 +65,14 @@ class Preprocessor:
                     
                     config = self.imputation_choice[col]
                     strategy = config["strategy"]
-                    if strategy == "": 
-                        strategy = suggestion.lower()
+                    if strategy == "drop": 
+                        column = col
+                        strategy = "drop"
+                        current_decision = "drop"
+                        self.dropped.append(col)
+                        self.fill_values[col] = f"Dropped Columns {column}"
+                        self.df = self.df.drop(columns=[col])
+                        print(f"🗑️ Dropped column '{col}'.")
                         
                     if strategy == 'median':
                         current_decision = "median"
@@ -143,8 +149,15 @@ class Preprocessor:
                                 )
                                 self.df[col] = self.df.fillna(self.df[col].median())
                             print(f"✅ Filled '{col}' using {strategy} grouped by '{group_col}'.")
-                        else:
-                            print(f"❌ Column '{group_col}' not found. Skipping.")
+                    elif strategy == "drop":
+                        column = col
+                        strategy = "drop"
+                        current_decision = "drop"
+                        self.dropped.append(col)
+                        self.fill_values[col] = f"Dropped Columns {column}"
+                        self.df = self.df.drop(columns=[col])
+                        print(f"🗑️ Dropped column '{col}'.")
+                        
                     else:
                         print(f"❌ Invalid choice. Skipping '{col}'.")
 
