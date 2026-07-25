@@ -1,13 +1,12 @@
 streamlit
 pandas
-nupy
+numpy
 scikit-learn
 xgboost
 lightgbm
 catboost
 langchain
 google-generativeai
-logs
-json
+langchain-ollama
+ollama
 torch
-os
