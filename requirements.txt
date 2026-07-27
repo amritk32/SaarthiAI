@@ -8,5 +8,7 @@ catboost
 langchain
 google-generativeai
 langchain-ollama
+langchain-google-genai
+langchain-community
 ollama
 torch
